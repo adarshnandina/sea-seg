@@ -88,7 +88,7 @@ jupyter notebook mask_class_id_check.ipynb
 
 * **Optimizer:** **AdamW** with decoupled weight decay to prevent overfitting.
 * **Scheduler:** **Cosine Annealing** for a smooth learning rate decay.
-* **Fine-tuning:** We implemented **Progressive Unfreezing**, keeping the early backbone layers frozen while fine-tuning the later transformer blocks to adapt to underwater-specific textures.
+* **Fine-tuning:** We use **partial fine-tuning**: blocks 11, 12, 14, 18, 22 and the final norm are trainable from the start, and the rest stay frozen, to adapt to underwater-specific textures.
 
 ---
 
