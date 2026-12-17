@@ -82,7 +82,7 @@ jupyter notebook mask_class_id_check.ipynb
 ### 2. Data Strategy
 
 * **RGB-to-ID Mapping:** Underwater masks in SUIM are RGB encoded (e.g., `[255, 255, 0]` for Fish). We implemented a custom remapping layer to convert these to integer IDs (0-7) for cross-entropy calculation.
-* **Augmentation:** We used the **Albumentations** library to simulate varying underwater conditions using Random Brightness/Contrast, Hue/Saturation shifts, and Gaussian Noise.
+* **Augmentation:** We used the **Albumentations** library to simulate varying underwater conditions using Random Brightness/Contrast, and Hue/Saturation shifts, plus flips and affine transforms.
 
 ### 3. Optimization
 
