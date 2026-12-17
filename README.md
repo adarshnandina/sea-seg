@@ -53,7 +53,7 @@ python3 -m src.train --config configs/segformer_head_config.yaml
 
 ```
 ```bash
-python3 -m src.evalute --config configs/segformer_head_config.yaml
+python3 -m src.evaluate --config configs/segformer_head_config.yaml
 
 ```
 ```bash
