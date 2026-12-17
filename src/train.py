@@ -28,25 +28,14 @@ def train(config):
         split='train_val', # Use the combined split for splitting
         transform_type='train' # Train transforms will be applied here
     )
-    # For validation, we might split train_val or use a separate val split if available
-    # For simplicity, let's use a small split for validation from train_val for now
     train_size = int(0.9 * len(full_dataset))
     val_size = len(full_dataset) - train_size
-    train_dataset, val_dataset = random_split(full_dataset, [train_size, val_size])
-    # Re-instantiate validation dataset with val transforms
-    # This is a bit hacky but works for random_split: we assume val_dataset elements are just indices
-    # val_dataset_actual = SUIMDataset(
-    #     data_dir=config.data_root,
-    #     image_size=config.image_size,
-    #     normalize_mean=config.normalize_mean,
-    #     normalize_std=config.normalize_std,
-    #     split='train_val',
-    #     transform_type='val'
-    # )
-    # val_dataset_actual.image_files = [train_dataset.image_files[i] for i in val_dataset.indices]
-    
+    # Fixed seed so the train/val split is the same on every run
     full_dataset_indices = list(range(len(full_dataset.image_files)))
-    train_indices, val_indices = random_split(full_dataset_indices, [train_size, val_size])
+    train_indices, val_indices = random_split(
+        full_dataset_indices, [train_size, val_size],
+        generator=torch.Generator().manual_seed(42)
+    )
 
     train_dataset = SUIMDataset(
     data_dir=config.data_root,
