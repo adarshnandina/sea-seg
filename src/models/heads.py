@@ -24,7 +24,7 @@ class UNetConvBlock(nn.Module):
 
 class MLPHead(nn.Module):
     """
-    A simple MLP head, primarily taking the highest resolution feature map.
+    A simple MLP head, using the final backbone feature map.
     """
     def __init__(self, in_channels, num_classes, mlp_feature_dim=256):
         super().__init__()
@@ -33,7 +33,7 @@ class MLPHead(nn.Module):
         self.conv2 = nn.Conv2d(mlp_feature_dim, num_classes, kernel_size=1)
 
     def forward(self, features: list[torch.Tensor], target_size):
-        x = features[0] 
+        x = features[-1]  # final layer, after the fine-tuned blocks
         x = self.conv1(x)
         x = self.relu(x)
         output = self.conv2(x)
