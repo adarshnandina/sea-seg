@@ -97,7 +97,7 @@ jupyter notebook mask_class_id_check.ipynb
 | Metric | Value |
 | --- | --- |
 | **mIoU** | **72.9%** |
-| **Global Pixel Accuracy** | **~91.4%** |
+| **Global Pixel Accuracy** | **~89.0%** |
 | **Training Epochs** | 100 
 
 > **Note:** The current performance is a baseline. We observed that the model began to plateau around epoch 60. Future iterations will include **Linear Warmup** and **Dice Loss** to better address class imbalances in rare marine objects.
