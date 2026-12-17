@@ -21,7 +21,7 @@ This project implements a high-performance semantic segmentation pipeline for un
 ### Quick Install
 
 ```bash
-pip install torch torchvision timm albumentations opencv-python PyYAML tqdm
+pip install -r requirements.txt
 
 ```
 
