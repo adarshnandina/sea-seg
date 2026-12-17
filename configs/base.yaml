@@ -8,7 +8,7 @@ num_classes: 8
 
 train_batch_size: 8
 val_batch_size: 8
-num_epochs: 1
+num_epochs: 100
 learning_rate: 0.00005 # Initial learning rate
 weight_decay: 0.0001
 num_workers: 4 # Number of data loading workers
