@@ -66,7 +66,7 @@ python3 -m src.train --config configs/unet_head_config.yaml
 Use the provided Jupyter Notebook to verify that the RGB masks are correctly remapped to class IDs:
 
 ```bash
-jupyter notebook notebooks/verify_masks.ipynb
+jupyter notebook mask_class_id_check.ipynb
 
 ```
 
