@@ -9,5 +9,7 @@ matplotlib
 scikit-learn
 tqdm
 PyYAML # For parsing config files
+easydict # Dot access for configs
+pandas # Used in visualize_results.ipynb
 albumentations # Excellent for robust data augmentation
 Pillow # For image loading (used by default with some libs)
