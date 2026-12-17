@@ -180,8 +180,8 @@ def train(config):
                 log_file.write(f"Saved checkpoint for epoch {epoch+1}\n")
                 log_file.flush()
 
-    print(f"Training finished for {config.model_name}.")
-    log_file.write(f"Training finished for {config.model_name} at {datetime.now()}\n")
+        print(f"Training finished for {config.model_name}.")
+        log_file.write(f"Training finished for {config.model_name} at {datetime.now()}\n")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train a semantic segmentation model.")
