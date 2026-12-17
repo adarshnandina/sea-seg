@@ -94,7 +94,7 @@ class SegFormerHead(nn.Module):
 class UNetHead(nn.Module):
     """
     A U-Net like decoder head.
-    This version expects a list of features ordered from finest to coarsest resolution,
+    Features may arrive in any order; they are sorted by resolution,
     mimicking encoder outputs for skip connections.
     """
     def __init__(self, encoder_channels: list[int], decoder_channels: list[int], num_classes: int):
@@ -130,7 +130,8 @@ class UNetHead(nn.Module):
         self.classifier = nn.Conv2d(decoder_channels[-1], num_classes, kernel_size=1)
 
     def forward(self, features: list[torch.Tensor], target_size):
-        reversed_features = features[::-1]
+        # Coarsest first
+        reversed_features = sorted(features, key=lambda f: f.shape[-2])
 
         x = self.bottleneck_conv(reversed_features[0])
 
