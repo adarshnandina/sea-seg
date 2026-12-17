@@ -31,13 +31,16 @@ pip install -r requirements.txt
 
 ### 1. Data Preparation
 
-Organize your SUIM dataset in the project root as follows:
+Download the [SUIM dataset](https://irvlab.cs.umn.edu/resources/suim-dataset) and organize it in the project root as follows:
 
 ```text
 Dataset/
-└── train_val/
-    ├── images/  # (.jpg files)
-    └── masks/   # (.bmp color-coded files)
+├── train_val/
+│   ├── images/  # (.jpg files)
+│   └── masks/   # (.bmp color-coded files)
+└── test/
+    ├── images/
+    └── masks/
 
 ```
 
