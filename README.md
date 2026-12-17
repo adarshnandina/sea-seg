@@ -1,4 +1,4 @@
-# Underwater Semantic Segmentation: DINOv2 + SegFormer
+# Sea Seg: Underwater Semantic Segmentation: DINOv2 + SegFormer
 
 This project implements a high-performance semantic segmentation pipeline for underwater environments using the **SUIM (Semantic Underwater Image Segmentation)** dataset. We leverage the powerful self-supervised features of **DINOv2** and the efficient multi-scale decoding of **SegFormer**.
 
